@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width,initial-scale=1" name="viewport">
+        <title>UrbanStore | Streetwear</title>
+        <link href="./css/style.css" rel="stylesheet">
+        <meta content="Loja virtual demonstrativa." name="description">
+        <script defer="True" src="./js/app.js"></script>
+    </head>
+    <body>
+        <header><strong style="letter-spacing:.18em">URBAN / STORE</strong><button id="openCart">Sacola (<span id="count">0</span>)</button></header>
+        <main>
+            <section class="hero">
+                <span class="eyebrow">Coleção conceito / 2026</span>
+                <h1>Menos ruído.<br/>Mais estilo.</h1>
+                <p>Peças essenciais para o cotidiano urbano. Loja demonstrativa.</p>
+                <a class="btn" href="#catalog">Explorar coleção</a>
+            </section>
+            <section class="section" id="catalog">
+                <h2>Explore os produtos</h2>
+                <div class="row">
+                    <input aria-label="Buscar produto" id="search" placeholder="Buscar produto">
+                    <select aria-label="Categoria" id="category">
+                        <option value="">Todas as categorias</option>
+                        <option>Calçados</option>
+                        <option>Roupas</option>
+                        <option>Acessórios</option>
+                    </select>
+                    <select aria-label="Ordenar por preço" id="price">
+                        <option value="">Relevância</option>
+                        <option value="asc">Menor preço</option>
+                        <option value="desc">Maior preço</option>
+                    </select>
+                    <button class="secondary" id="onlyFav">♡ Favoritos</button>
+                </div>
+                <div class="grid section" id="products"></div>
+            </section>
+            <details>
+                <summary>Administração local (demonstração)</summary>
+                <form class="row" id="admin">
+                    <input id="pname" placeholder="Nome do produto" required="">
+                    <input id="pprice" min="0.01" placeholder="Preço" required="" step="0.01" type="number">
+                    <select id="pcat">
+                        <option>Calçados</option>
+                        <option>Roupas</option>
+                        <option>Acessórios</option>
+                    </select>
+                    <button>Cadastrar</button>
+                </form>
+                <p>Alterações salvas somente neste navegador. Não é um painel autenticado.</p>
+                <button class="secondary" id="reset">Restaurar catálogo original</button>
+            </details>
+        </main>
+        <footer>UrbanStore © 2026 · Produtos, preços e compras fictícios · Fotos ilustrativas Unsplash<br/>Projeto pessoal de Rahuan Rebello · Demonstração de portfólio</footer>
+        <dialog id="cart">
+            <div class="row between">
+                <h2>Sua sacola</h2>
+                <button class="secondary" id="closeCart">Fechar</button>
+            </div>
+            <div id="lines"></div>
+            <p>Use o cupom <strong>URBAN10</strong> para 10% de desconto.</p>
+            <form class="row" id="couponForm"><input id="coupon" placeholder="Cupom"/><button>Aplicar</button></form>
+            <p id="couponStatus" role="status"></p>
+            <div class="row between"><strong>Total</strong><strong class="big" id="total"></strong></div>
+            <p>Sem cobrança ou envio real.</p>
+            <button id="checkout">Preparar pedido no WhatsApp</button>
+        </dialog>
+    </body>
+</html>
